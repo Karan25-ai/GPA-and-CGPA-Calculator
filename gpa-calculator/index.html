@@ -1,84 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GPA & CGPA Calculator</title>
-
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Grade GPA/CGPA Dashboard</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <header class="app-header">
+        <h1>Academic Performance Analytics</h1>
+        <button id="theme-toggle" class="btn btn-secondary">Toggle Dark Mode</button>
+    </header>
 
-<div class="container">
+    <main class="dashboard-container">
+        <div class="calc-section">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="sgpa-panel">Semester GPA</button>
+                <button class="tab-btn" data-tab="cgpa-panel">Cumulative CGPA</button>
+                <button class="tab-btn" data-tab="whatif-panel">"What-If" Simulator</button>
+            </div>
 
-<h1>GPA & CGPA Calculator</h1>
+            <section id="sgpa-panel" class="tab-content active">
+                <h2>Current Semester Calculator</h2>
+                <div id="course-rows-container">
+                    </div>
+                <div class="action-group">
+                    <button id="add-course-btn" class="btn btn-primary">+ Add Course</button>
+                    <button id="save-sgpa-btn" class="btn btn-success">Push to CGPA History</button>
+                </div>
+            </section>
 
-<h2>Add Subjects</h2>
+            <section id="cgpa-panel" class="tab-content">
+                <h2>All Semesters History</h2>
+                <div id="semester-rows-container">
+                    </div>
+                <button id="add-semester-btn" class="btn btn-primary">+ Add Semester Record</button>
+            </section>
 
-<table id="subjectTable">
+            <section id="whatif-panel" class="tab-content">
+                <h2>Forward-Looking Performance Predictor</h2>
+                <form id="whatif-form" class="form-grid">
+                    <div class="input-group">
+                        <label for="target-cgpa">Desired Graduation CGPA</label>
+                        <input type="number" id="target-cgpa" step="0.01" min="0" max="10" required placeholder="e.g., 8.5">
+                    </div>
+                    <div class="input-group">
+                        <label for="remaining-sems">Remaining Semesters</label>
+                        <input type="number" id="remaining-sems" min="1" max="8" required placeholder="e.g., 4">
+                    </div>
+                    <div class="input-group">
+                        <label for="avg-credits">Avg. Credits per Future Sem</label>
+                        <input type="number" id="avg-credits" min="1" required placeholder="e.g., 20">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Run Simulation</button>
+                </form>
+                <div id="whatif-output" class="simulation-alert"></div>
+            </section>
+        </div>
 
-<tr>
-<th>Subject</th>
-<th>Credits</th>
-<th>Grade</th>
-<th></th>
-</tr>
+        <aside class="summary-sidebar">
+            <div class="card summary-card">
+                <h3>Analytics Summary</h3>
+                <hr>
+                <div class="metric">
+                    <span class="metric-label">Current Sem GPA:</span>
+                    <span id="display-sgpa" class="metric-value">0.00</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Cumulative CGPA:</span>
+                    <span id="display-cgpa" class="metric-value">0.00</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Total Earned Credits:</span>
+                    <span id="display-credits" class="metric-value">0</span>
+                </div>
+                <button id="reset-data-btn" class="btn btn-danger">Clear All Persisted Data</button>
+            </div>
+        </aside>
+    </main>
 
-</table>
-
-<button onclick="addSubject()">+ Add Subject</button>
-
-<h2>Semester GPA</h2>
-
-<button onclick="calculateGPA()">Calculate GPA</button>
-
-<h3 id="gpaResult">0.00</h3>
-
-<hr>
-
-<h2>Running CGPA</h2>
-
-<input
-type="number"
-id="previousCredits"
-placeholder="Previous Total Credits">
-
-<input
-type="number"
-step="0.01"
-id="previousCGPA"
-placeholder="Current CGPA">
-
-<button onclick="calculateCGPA()">
-Calculate CGPA
-</button>
-
-<h3 id="cgpaResult">0.00</h3>
-
-<hr>
-
-<h2>What If Simulator</h2>
-
-<input
-type="number"
-id="futureCredits"
-placeholder="Future Semester Credits">
-
-<input
-type="number"
-step="0.01"
-id="futureGPA"
-placeholder="Expected GPA">
-
-<button onclick="simulateCGPA()">
-Simulate Graduation CGPA
-</button>
-
-<h3 id="futureResult">0.00</h3>
-
-</div>
-
-<script src="script.js"></script>
-
+    <script src="script.js"></script>
 </body>
 </html>
